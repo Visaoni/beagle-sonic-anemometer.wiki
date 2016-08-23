@@ -1,4 +1,4 @@
-This is slightly outdated. There is additional communication between PRU1 and ARM to deal with pinmux configuration changes.
+This is sort of outdated. There is additional communication between PRU1 and ARM to deal with pinmux configuration changes, but it is implemented on top of the shown RPMsg interface.
 
 # Architecture
 The overall architecture is shown in the diagram below. The main focus is on the THS1206 ADC. Some of the details for the other sensors are omitted.
