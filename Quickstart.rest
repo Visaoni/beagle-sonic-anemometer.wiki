@@ -72,4 +72,7 @@ This is what I did to get things working. I used a Beaglebone Green Wireless for
    # ./beagle-sonic/anemometer/src/software/sensor-fusion/fusion.py
 
 9. You see some output, including wind speed, from the second shell. Hopefully.
+
+
+
 .. _PRUDAQ_Circuit_Description: https://github.com/google/prudaq/wiki/CircuitDescription
