@@ -4,6 +4,14 @@ This is what I did to get things working. I used a Beaglebone Green for this. Th
 
    * I used ``/opt/scripts/tools/update_kernel.sh --bone-kernel --lts-4_4``. I don't know if this is important.
 
+2. Increase the amount of shared memory that will be mapped for ARM and PRU use.
+
+   ``$EDITOR /etc/modprobe.d/uio_pruss.conf``
+
+   and add
+
+   ``options uio_pruss extram_pool_sz=2097152``
+
 2. Reboot
 
 3. ``# ./beagle-sonic-anemometer/src/firmware/prudaq/setup.sh`` and ensure there are no complaints from ``config-pin``. If not, everything should be setup properly and ready. If there are complaints, you'll need to figure out what is grabbing the complaint-causing pins and stop it from doing that.
