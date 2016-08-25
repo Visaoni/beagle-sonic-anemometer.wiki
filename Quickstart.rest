@@ -35,6 +35,8 @@ This is what I did to get things working. I used a Beaglebone Green for this. Th
    * If you don't have a cape you can jump P8_30 and P9_31 and continue anyway.
    * If you don't have a cape or sonics you may want to use the ``prudaq-fake-data`` branch if you want to get anything but zeros from the ADC.
 
+   * Attach the DHT and BMP sensors. These may be assumed to be connected via the Grove connectors.
+
 6. Start everything up... Ideally ``run.sh`` would be used here, but currently it's broken. You'll need two shells instead.
 
    ::
