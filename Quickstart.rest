@@ -1,36 +1,14 @@
-This is what I did to get things working. I used a Beaglebone Green Wireless for this. Other boards should work... you might need to do some more work first.
+This is what I did to get things working. I used a Beaglebone Green for this. The Black should work as well, but it may require some extra work (like disabling HDMI).
 
-1. Get on the 4.4.17-bone13 kernel.
+1. Get on the 4.4.19-bone13 kernel.
 
    * I used ``/opt/scripts/tools/update_kernel.sh --bone-kernel --lts-4_4``. I don't know if this is important.
 
-2. Enable uio in the device tree
-   ::
+2. Reboot
 
-   # git clone https://github.com/RobertCNelson/dtb-rebuilder.git && cd dtb-rebuilder
-   # $EDITOR src/arm/am335x-bonegreen-wireless.dts (or equivalent, I imagine)
+3. ``# ./beagle-sonic-anemometer/src/firmware/prudaq/setup.sh`` and ensure there are no complaints from ``config-pin``. If not, everything should be setup properly and ready. If there are complaints, you'll need to figure out what is grabbing the complaint-causing pins and stop it from doing that.
 
-   Uncomment ``#include "am33xx-pruss-uio.dtsi``. It's near the top of the file, as the second option under ``/* pruss: pick one: */``. Ignore the big comment blocks for now.
-
-   ``# make install``
-
-3. Blacklist modules
-
-   ``# $EDITOR /etc/modprobe.d/pruss-blacklist.conf`` and add...
-   
-      * ``blacklist pru_rproc``
-      * ``blacklist pruss_intc``
-      * ``blacklist pruss``
-
-   ``# $EDITOR /etc/modprobe.d/mcasp-blacklist.conf`` and add...
-
-      * ``blacklist snd_soc_davinci_mcasp``
-
-4. Reboot
-
-5. ``# ./beagle-sonic-anemometer/src/firmware/prudaq/setup.sh`` and ensure there are no complaints from ``config-pin``. If not, everything should be setup properly and ready. If there are complaints, you'll need to figure out what is grabbing the complaint-causing pins and stop it from doing that.
-
-6. Dependencies
+4. Dependencies
 
    ``# apt-get install git build-essential python-dev python-smbus libi2c-dev libzmq3 python-zmq``
 
@@ -47,7 +25,7 @@ This is what I did to get things working. I used a Beaglebone Green Wireless for
    # python setup.py install
    
 
-7. Get your hardware situated.
+5. Get your hardware situated.
 
    * If you have the cape put it on. Refer to PRUDAQ_Circuit_Description_ for detailed info.
 
@@ -57,7 +35,7 @@ This is what I did to get things working. I used a Beaglebone Green Wireless for
    * If you don't have a cape you can jump P8_30 and P9_31 and continue anyway.
    * If you don't have a cape or sonics you may want to use the ``prudaq-fake-data`` branch if you want to get anything but zeros from the ADC.
 
-8. Start everything up... Ideally ``run.sh`` would be used here, but currently it's broken. You'll need two shells instead.
+6. Start everything up... Ideally ``run.sh`` would be used here, but currently it's broken. You'll need two shells instead.
 
    ::
 
@@ -71,7 +49,7 @@ This is what I did to get things working. I used a Beaglebone Green Wireless for
 
    # ./beagle-sonic/anemometer/src/software/sensor-fusion/fusion.py
 
-9. You see some output, including wind speed, from the second shell. Hopefully.
+7. You see some output, including wind speed, from the second shell. Hopefully.
 
 
 
